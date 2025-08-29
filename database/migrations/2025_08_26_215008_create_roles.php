@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('roles', function (Blueprint $table) {
-            $table->id();
-            $table->name();
-            
+            $table->id();                       // Clave primaria
+            $table->string('name');             // Nombre del rol (ej: admin, editor, user)
+            $table->timestamps();               // created_at y updated_at
         });
     }
 

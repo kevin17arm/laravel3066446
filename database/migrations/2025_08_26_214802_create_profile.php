@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('profile', function (Blueprint $table) {
-            $table->id();
-            $table->title();
-            $table->biography();
-            $table->website();
-            
+        Schema::create('profiles', function (Blueprint $table) {
+            $table->id();                         // Clave primaria
+            $table->string('title');              // Título del perfil
+            $table->text('biography')->nullable();// Biografía (se permite null)
+            $table->string('website')->nullable();// Sitio web del usuario
+            $table->timestamps();                 // created_at y updated_at
         });
     }
 
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('profile');
+        Schema::dropIfExists('profiles');
     }
 };
